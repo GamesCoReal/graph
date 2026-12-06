@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expression Grapher</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Expression Grapher</h1>
+        <p>Edit expressions and the graph updates automatically.</p>
+      </div>
+      <button id="addExpression" class="primary" type="button">+ Add expression</button>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel">
+        <div class="section-heading">
+          <h2>Expressions</h2>
+          <span id="expressionCount">0 expressions</span>
+        </div>
+        <p class="hint">One expression per line. Add <code>#white</code> for an outline and <code>:black</code> for a fill.</p>
+        <textarea id="expressions" spellcheck="false" aria-label="Expressions" placeholder="x^2/25 + y^2/20 <= 1 #white :black"></textarea>
+        <div class="color-heading">
+          <h3>Expression colors</h3>
+        </div>
+        <div id="colorList" class="color-list"></div>
+
+        <div class="settings">
+          <div class="settings-heading">
+            <h2>Graph window</h2>
+            <button id="autoFit" class="small-button" type="button">Auto fit</button>
+          </div>
+          <div class="range-grid">
+            <label>X minimum<input id="xmin" type="number" value="-10" step="1"></label>
+            <label>X maximum<input id="xmax" type="number" value="10" step="1"></label>
+            <label>Y minimum<input id="ymin" type="number" value="-10" step="1"></label>
+            <label>Y maximum<input id="ymax" type="number" value="10" step="1"></label>
+          </div>
+          <div class="zoom-controls">
+            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+            <span>Scroll over graph to zoom</span>
+          </div>
+          <label class="check"><input id="showGrid" type="checkbox" checked> Show grid and axes</label>
+        </div>
+        <p id="status" role="status">Enter an expression to begin.</p>
+      </aside>
+
+      <section class="graph-panel">
+        <div class="graph-toolbar">
+          <span>Graph</span>
+          <span id="coordinateReadout">x: —, y: —</span>
+        </div>
+        <canvas id="graph" width="1000" height="700" aria-label="Expression graph"></canvas>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
